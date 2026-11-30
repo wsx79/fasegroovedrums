@@ -134,6 +134,8 @@ private:
     juce::TextButton autoButton { "AUTO" }, autoAllButton { "ALL AUTO" };
     std::array<char, FaseGrooveDrumsProcessor::gridSteps> symbols {};
     std::array<int, FaseGrooveDrumsProcessor::gridSteps> levels {}, setByHand {};
+    std::array<char, FaseGrooveDrumsProcessor::gridSteps> shownSymbols {};   // what the last repaint showed
+    std::array<int, FaseGrooveDrumsProcessor::gridSteps> shownLevels {}, shownByHand {};
     int playStep = -1, hoverStep = -1;
     bool painting = false;
 };

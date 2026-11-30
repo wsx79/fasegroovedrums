@@ -4,6 +4,11 @@
 
 Tutte le modifiche importanti di **Fase Groove Drums**.
 
+## [Unreleased]
+
+- La vista velocity si ridisegna solo quando cambia qualcosa (si ridisegnava trenta volte al secondo).
+- Accessibilità: pulsanti e manopole hanno un nome per i lettori di schermo (il loro tooltip o la didascalia) e i pulsanti si raggiungono di nuovo con Tab (un click lascia il focus dov'era, quindi la barra spaziatrice continua a fare play).
+
 ## [0.25.0] — 2026-11-30
 
 - Anche le linee di shaker e conga Afro scritte senza accenti parlano: il levare su, i sedicesimi giù (alcune restavano piatte tra 60 e 65).
