@@ -33,7 +33,7 @@ then **drag it into your DAW as a MIDI clip** and play it with your own drums.
 
 ## Features
 
-- 🥁 **78 grooves in 14 genres**, the 13 of Fase Groove Piano plus Latin House: Piano House, Soulful, Deep,
+- 🥁 **79 grooves in 14 genres**, the 13 of Fase Groove Piano plus Latin House: Piano House, Soulful, Deep,
   Gospel, Jackin', Jackin' Piano, Garage & UK, Afro & Latin, Funky & Disco, '90s Piano House,
   Neo Soul & Broken, Chill & Pads, Dance Stabs, Latin House.
 - 🎲 **NEW BEAT:** a random but musical beat in the genre you choose, from bare to busy (Density).

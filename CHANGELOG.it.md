@@ -4,6 +4,14 @@
 
 Tutte le modifiche importanti di **Fase Groove Drums**.
 
+## [Unreleased]
+
+- Afro House: gli hat hanno lo stesso swing dello shaker (hat a swing pieno contro lo shaker a metà davano un flam di 12 ms sui 16° in levare); swing più leggero (0.36, era 0.60); la figura rim "modern afro" suona (veniva cancellata subito dopo essere scritta); niente clap su 1 e 3 nel Random beat (backbeat fuori posto: ora 2 e 4 con il rim in levare); tom accordati (47 / 45 / 43 lungo la battuta, anche nella Latin House).
+- "Afro Bongos" ora si chiama "Afro Conga Run": ha sempre suonato le tre conga.
+- Latin Timbales: il rim suona una vera clave son 3-2 (aveva sette colpi).
+- Deep Night, Rave Piano e 90s Italo non ricalcano più Soulful Shaker, Gospel Tambourine ed Euro Dance.
+- Nuovo groove in fondo alla lista: Afro Poly 3:4 (conga a gruppi di tre e campanaccio a semiminime puntate sulla cassa dritta). 79 groove.
+
 ## [0.23.0] — 2026-11-28
 
 - Le note che finiscono nel count-in o nel pre-roll dell'host (prima del beat 0) ricevono il note-off: restavano appese, e tramite il MIDI out bloccavano anche i campionatori esterni.

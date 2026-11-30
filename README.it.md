@@ -33,7 +33,7 @@ interno, poi **trascinalo nella DAW come clip MIDI** e suonalo con la tua batter
 
 ## Funzioni
 
-- 🥁 **78 groove in 14 generi**, i 13 di Fase Groove Piano più Latin House: Piano House, Soulful, Deep,
+- 🥁 **79 groove in 14 generi**, i 13 di Fase Groove Piano più Latin House: Piano House, Soulful, Deep,
   Gospel, Jackin', Jackin' Piano, Garage & UK, Afro & Latin, Funky & Disco, '90s Piano House,
   Neo Soul & Broken, Chill & Pads, Dance Stabs, Latin House.
 - 🎲 **NEW BEAT:** un beat casuale ma musicale nel genere scelto, da essenziale a pieno (Density).

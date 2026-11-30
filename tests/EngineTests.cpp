@@ -96,7 +96,7 @@ static void testAccentGroove()
 static void testPresets()
 {
     const auto& presets = drumPatterns();
-    CHECK (presets.size() == 78);   // as the README and the guide say: change them together
+    CHECK (presets.size() == 79);   // as the README and the guide say: change them together
 
     std::set<std::string> names;
     std::set<std::string> categories;
