@@ -4,6 +4,10 @@
 
 All notable changes to **Fase Groove Drums**.
 
+## [Unreleased]
+
+- Afro shaker and conga lines written with plain hits speak too: the "and" up, the 16ths down (some stayed flat at 60-65).
+
 ## [0.24.0] — 2026-11-30
 
 - Build-ups crescendo up to the drop's level, never past it (they reached 1.15 and the drop sounded like a dip).

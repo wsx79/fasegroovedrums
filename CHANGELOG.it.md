@@ -4,6 +4,10 @@
 
 Tutte le modifiche importanti di **Fase Groove Drums**.
 
+## [Unreleased]
+
+- Anche le linee di shaker e conga Afro scritte senza accenti parlano: il levare su, i sedicesimi giù (alcune restavano piatte tra 60 e 65).
+
 ## [0.24.0] — 2026-11-30
 
 - I build-up crescono fino al livello del drop, mai oltre (arrivavano a 1,15 e il drop sembrava un calo).
