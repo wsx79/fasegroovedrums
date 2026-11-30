@@ -6,7 +6,10 @@ Tutte le modifiche importanti di **Fase Groove Drums**.
 
 ## [Unreleased]
 
-- Afro House: gli hat hanno lo stesso swing dello shaker (hat a swing pieno contro lo shaker a metà davano un flam di 12 ms sui 16° in levare); swing più leggero (0.36, era 0.60); la figura rim "modern afro" suona (veniva cancellata subito dopo essere scritta); niente clap su 1 e 3 nel Random beat (backbeat fuori posto: ora 2 e 4 con il rim in levare); tom accordati (47 / 45 / 43 lungo la battuta, anche nella Latin House).
+- I build-up crescono fino al livello del drop, mai oltre (arrivavano a 1,15 e il drop sembrava un calo).
+- Crash dopo i fill solo in main e drop (intro, breakdown, build-up e outro facevano il crash dopo ogni fill).
+- Shaker e conga Afro parlano per accenti (accenti scritti forti, ghost davvero piano: erano schiacciati tra 63 e 76); i tom Afro suonano dalla prima battuta del main.
+- Afro House: un'unica griglia di swing per tutte le corsie, 0.30 (circa 12 ms a 122 BPM; era 0.60 con shaker, conga, rim e tom a metà: hat e tastiere facevano flam con loro); lo stesso valore in Piano e Guitar; la figura rim "modern afro" suona (veniva cancellata subito dopo essere scritta); niente clap su 1 e 3 nel Random beat (backbeat fuori posto: ora 2 e 4 con il rim in levare); tom accordati (47 / 45 / 43 lungo la battuta, anche nella Latin House).
 - "Afro Bongos" ora si chiama "Afro Conga Run": ha sempre suonato le tre conga.
 - Latin Timbales: il rim suona una vera clave son 3-2 (aveva sette colpi).
 - Deep Night, Rave Piano e 90s Italo non ricalcano più Soulful Shaker, Gospel Tambourine ed Euro Dance.
