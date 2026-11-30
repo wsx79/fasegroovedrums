@@ -4,7 +4,7 @@
 
 All notable changes to **Fase Groove Drums**.
 
-## [Unreleased]
+## [0.24.0] — 2026-11-30
 
 - Build-ups crescendo up to the drop's level, never past it (they reached 1.15 and the drop sounded like a dip).
 - Crashes after fills only in mains and drops (intros, breakdowns, build-ups and outros crashed after every fill).

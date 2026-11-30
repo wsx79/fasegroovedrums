@@ -4,7 +4,7 @@
 
 Tutte le modifiche importanti di **Fase Groove Drums**.
 
-## [Unreleased]
+## [0.24.0] — 2026-11-30
 
 - I build-up crescono fino al livello del drop, mai oltre (arrivavano a 1,15 e il drop sembrava un calo).
 - Crash dopo i fill solo in main e drop (intro, breakdown, build-up e outro facevano il crash dopo ogni fill).
