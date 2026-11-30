@@ -4,7 +4,7 @@
 
 Tutte le modifiche importanti di **Fase Groove Drums**.
 
-## [Unreleased]
+## [0.25.0] — 2026-11-30
 
 - Anche le linee di shaker e conga Afro scritte senza accenti parlano: il levare su, i sedicesimi giù (alcune restavano piatte tra 60 e 65).
 

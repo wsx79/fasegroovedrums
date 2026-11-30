@@ -4,7 +4,7 @@
 
 All notable changes to **Fase Groove Drums**.
 
-## [Unreleased]
+## [0.25.0] — 2026-11-30
 
 - Afro shaker and conga lines written with plain hits speak too: the "and" up, the 16ths down (some stayed flat at 60-65).
 
