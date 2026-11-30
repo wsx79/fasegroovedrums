@@ -4,7 +4,7 @@
 
 All notable changes to **Fase Groove Drums**.
 
-## [Unreleased]
+## [0.26.0] — 2026-11-30
 
 - The velocity view redraws only when something in it moved (it repainted thirty times a second).
 - Accessibility: buttons and knobs have names for screen readers (their tooltip or caption), and buttons are reachable with Tab again (a click still leaves the keyboard focus where it was, so the space bar keeps playing).

@@ -4,7 +4,7 @@
 
 Tutte le modifiche importanti di **Fase Groove Drums**.
 
-## [Unreleased]
+## [0.26.0] — 2026-11-30
 
 - La vista velocity si ridisegna solo quando cambia qualcosa (si ridisegnava trenta volte al secondo).
 - Accessibilità: pulsanti e manopole hanno un nome per i lettori di schermo (il loro tooltip o la didascalia) e i pulsanti si raggiungono di nuovo con Tab (un click lascia il focus dov'era, quindi la barra spaziatrice continua a fare play).
