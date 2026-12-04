@@ -4,6 +4,10 @@
 
 Tutte le modifiche importanti di **Fase Groove Drums**.
 
+## [Unreleased]
+
+- Accessibilità: pulsanti e manopole hanno un nome per i lettori di schermo (il loro tooltip o la didascalia), dal modulo comune.
+
 ## [0.27.0] — 2026-12-04
 
 - Il display e il suono del pezzo scelto si ridisegnano solo quando cambia quello che mostrano (si ridisegnavano a ogni tick).

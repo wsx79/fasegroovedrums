@@ -4,6 +4,10 @@
 
 All notable changes to **Fase Groove Drums**.
 
+## [Unreleased]
+
+- Accessibility: buttons and knobs have names for screen readers (their tooltip or caption), from the shared module.
+
 ## [0.27.0] — 2026-12-04
 
 - The display and the picked drum's sound redraw only when what they show changes (they repainted on every tick).
