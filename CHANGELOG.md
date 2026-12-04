@@ -4,7 +4,7 @@
 
 All notable changes to **Fase Groove Drums**.
 
-## [Unreleased]
+## [0.27.0] — 2026-12-04
 
 - The display and the picked drum's sound redraw only when what they show changes (they repainted on every tick).
 
