@@ -4,7 +4,7 @@
 
 Tutte le modifiche importanti di **Fase Groove Drums**.
 
-## [Unreleased]
+## [0.28.0] — 2026-12-04
 
 - Accessibilità: pulsanti e manopole hanno un nome per i lettori di schermo (il loro tooltip o la didascalia), dal modulo comune.
 
