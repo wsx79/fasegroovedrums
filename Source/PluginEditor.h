@@ -636,6 +636,7 @@ private:
     juce::Rectangle<int> sizeBeforeFullScreen;
     juce::String message;
     int messageTicks = 0;
+    juce::String shownDisplay, shownSound;   // what the display and the picked drum's sound last showed (redrawn when it changes)
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (FaseGrooveDrumsEditor)
 };

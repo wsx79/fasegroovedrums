@@ -4,6 +4,10 @@
 
 All notable changes to **Fase Groove Drums**.
 
+## [Unreleased]
+
+- The display and the picked drum's sound redraw only when what they show changes (they repainted on every tick).
+
 ## [0.26.0] — 2026-11-30
 
 - The velocity view redraws only when something in it moved (it repainted thirty times a second).

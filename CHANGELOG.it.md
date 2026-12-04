@@ -4,6 +4,10 @@
 
 Tutte le modifiche importanti di **Fase Groove Drums**.
 
+## [Unreleased]
+
+- Il display e il suono del pezzo scelto si ridisegnano solo quando cambia quello che mostrano (si ridisegnavano a ogni tick).
+
 ## [0.26.0] — 2026-11-30
 
 - La vista velocity si ridisegna solo quando cambia qualcosa (si ridisegnava trenta volte al secondo).

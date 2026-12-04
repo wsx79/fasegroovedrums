@@ -3958,8 +3958,26 @@ void FaseGrooveDrumsEditor::timerCallback()
     if (messageTicks > 0 && --messageTicks == 0)
         content.repaint();
 
-    content.repaint (displayArea);
-    content.repaint (20, 340, 290, 50);
+    // The display and the picked drum's sound redraw only when what they show changes (every tick, before)
+    {
+        const auto settings = processor.currentSettings();
+        const double ppq = processor.displayPpq();
+        juce::String shown;
+        shown << (int) settings.section << '|' << settings.pattern << '|' << settings.randomGenre << '|' << (ppq >= 0.0 ? (int) std::floor (ppq) : -1)
+              << '|' << juce::String (processor.lastBpm.load(), 1) << '|' << (int) Localisation::current();
+        if (shown != shownDisplay)
+        {
+            shownDisplay = shown;
+            content.repaint (displayArea);
+        }
+        juce::String sound;
+        sound << selectedLane << '|' << processor.samplePath (selectedLane) << '|' << juce::roundToInt (processor.raw (ParamIDs::kit)) << '|' << (int) Localisation::current();
+        if (sound != shownSound)
+        {
+            shownSound = sound;
+            content.repaint (20, 340, 290, 50);
+        }
+    }
 }
 
 void FaseGrooveDrumsEditor::undo()
