@@ -4,7 +4,7 @@
 
 All notable changes to **Fase Groove Drums**.
 
-## [Unreleased]
+## [0.29.0] — 2026-12-11
 
 - In a build-up the kit keeps its level (it started at 0.65, the section at 0.95); only the snare roll grows: a lift lowers the energy, never the level.
 

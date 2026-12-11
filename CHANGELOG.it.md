@@ -4,7 +4,7 @@
 
 Tutte le modifiche importanti di **Fase Groove Drums**.
 
-## [Unreleased]
+## [0.29.0] — 2026-12-11
 
 - Nel build-up la batteria tiene il suo livello (partiva da 0,65, la sezione da 0,95); cresce solo il rullo di rullante: un lift abbassa l'energia, mai il volume.
 
