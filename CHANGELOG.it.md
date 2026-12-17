@@ -4,6 +4,10 @@
 
 Tutte le modifiche importanti di **Fase Groove Drums**.
 
+## [0.30.0] — 2026-12-17
+
+- JUCE 8.0.18-security: protezione contro file audio e immagini malformati, input non validi da host VST3, AU e altri, voci ZIP attraverso link simbolici, JSON, XML e stati salvati annidati troppo a fondo, overflow con stringhe e buffer molto grandi.
+
 ## [0.29.0] — 2026-12-11
 
 - Nel build-up la batteria tiene il suo livello (partiva da 0,65, la sezione da 0,95); cresce solo il rullo di rullante: un lift abbassa l'energia, mai il volume.
