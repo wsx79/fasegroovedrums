@@ -4,6 +4,10 @@
 
 Tutte le modifiche importanti di **Fase Groove Drums**.
 
+## [Non ancora rilasciato]
+
+- Il generatore di beat conosce due righe di genere in più, fuori dal browser (le usa Fase Groove Arranger): Techno (cassa dritta, hi-hat in sedicesimi, a volte un rim sincopato al posto del clap, niente rullante) ed Electro House (clap e rullante su 2 e 4, open hat in levare, una spinta di cassa e un crescendo di rullante). Il browser e tutti i beat esistenti restano come prima.
+
 ## [0.31.0] — 2026-12-17
 
 - Windows scrive gli stessi pattern di macOS e Linux: battuta e passo di un ghost del rullante erano estratti in un'unica espressione, in un ordine che il C++ lascia aperto, e la build Windows li metteva altrove.

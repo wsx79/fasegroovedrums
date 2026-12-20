@@ -1592,6 +1592,21 @@ int main()
     testUserPatternAndFlams();
     testArrangement();
 
+    // The rows past the browser (Techno, Electro House): their own beats, named, never the Dance Stabs beat of the seed.
+    for (int row : { technoRow, electroHouseRow })
+    {
+        CHECK (categoryIndex (genreRowName (row)) == row);
+        int differ = 0;
+        for (std::uint32_t seed = 1; seed <= 24; ++seed)
+        {
+            const auto mine = makeRandomPattern (seed, 0.5f, row), dance = makeRandomPattern (seed, 0.5f, 12);
+            CHECK (mine.category == genreRowName (row));
+            CHECK (mine[Lane::kick][0] != '.' && mine[Lane::kick][4] != '.');
+            differ += mine.lanes != dance.lanes ? 1 : 0;
+        }
+        CHECK (differ >= 20);
+    }
+
     if (failures == 0)
         std::printf ("All engine tests passed.\n");
     return failures == 0 ? 0 : 1;

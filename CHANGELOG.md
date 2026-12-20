@@ -4,6 +4,10 @@
 
 All notable changes to **Fase Groove Drums**.
 
+## [Unreleased]
+
+- The beat generator knows two more genre rows, outside the browser (used by Fase Groove Arranger): Techno (straight four, rolling 16th hats, a syncopated rim instead of the clap now and then, no snare) and Electro House (clap and snare on 2 and 4, offbeat open hat, a kick push and a snare build). The browser and every existing beat stay as they were.
+
 ## [0.31.0] — 2026-12-17
 
 - Windows writes the same patterns as macOS and Linux: a snare ghost's bar and step were drawn in one expression, in an order C++ leaves open, and the Windows build placed them elsewhere.
