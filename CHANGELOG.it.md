@@ -4,8 +4,9 @@
 
 Tutte le modifiche importanti di **Fase Groove Drums**.
 
-## [Non ancora rilasciato]
+## [0.32.0] — 2026-12-23
 
+- **Data e ora in ogni file.** Clip trascinate, MIDI salvati, brano intero, sezioni, WAV, stem, preset e groove hanno data e ora nel nome, ad esempio `Drums Groove 124bpm 8 bars 2026-12-23_18-05-42.mid`. I file di uno stesso export hanno la stessa data; il nome della traccia nella DAW resta senza. I file già salvati conservano il loro nome.
 - Il generatore di beat conosce due righe di genere in più, fuori dal browser (le usa Fase Groove Arranger): Techno (cassa dritta, hi-hat in sedicesimi, a volte un rim sincopato al posto del clap, niente rullante) ed Electro House (clap e rullante su 2 e 4, open hat in levare, una spinta di cassa e un crescendo di rullante). Il browser e tutti i beat esistenti restano come prima.
 
 ## [0.31.0] — 2026-12-17

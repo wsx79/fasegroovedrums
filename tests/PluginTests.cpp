@@ -237,6 +237,97 @@ namespace
         CHECK (juce::roundToInt (value (p, ParamIDs::midiChannel)) == 10);
     }
 
+    // Every file saved or exported has the date and time in its name.
+    void testFileDates()
+    {
+        using P = FaseGrooveDrumsProcessor;
+        using Stamp = FaseGroove::FileStamp;
+        const juce::Time when (2026, 11, 23, 18, 5, 42, 0, true);
+        const juce::String date = "2026-12-23_18-05-42";
+        CHECK (Stamp::of (when) == date);
+        CHECK (Stamp::add ("My clip", when) == "My clip " + date);
+        CHECK (Stamp::add ("My clip 2025-01-02_03-04-05", when) == "My clip 2025-01-02_03-04-05");   // saved over: the same file
+        CHECK (Stamp::without ("My clip 2025-01-02_03-04-05") == "My clip" && Stamp::without ("My clip") == "My clip");
+        CHECK (Stamp::in ("My clip 2025-01-02").isEmpty());
+        CHECK (Stamp::add (juce::File(), when) == juce::File());
+
+        const auto folder = juce::File::createTempFile ("dates");
+        CHECK (folder.createDirectory());
+        CHECK (Stamp::add (folder.getChildFile ("a.mid"), when) == folder.getChildFile ("a " + date + ".mid"));
+        CHECK (Stamp::addToFolder (folder.getChildFile ("stems v1.2"), when) == folder.getChildFile ("stems v1.2 " + date));
+
+        P p;
+        CHECK (p.clipFileName (1, P::ClipPart::all, when) == p.clipName (1, P::ClipPart::all) + " " + date + ".mid");
+        CHECK (Stamp::in (p.clipFileName (P::songArrangement, P::ClipPart::tracks)).isNotEmpty());
+        CHECK (Stamp::in (p.clipName (1, P::ClipPart::all)).isEmpty());
+
+        // The clip dragged to the DAW, and one section: a date in the file name, not in the track name.
+        const auto clip = p.writeMidiClip (1, P::ClipPart::all);
+        CHECK (clip.existsAsFile() && Stamp::in (clip.getFileName()).isNotEmpty());
+        {
+            juce::FileInputStream in (clip);
+            juce::MidiFile midi;
+            CHECK (in.openedOk() && midi.readFrom (in));
+            for (int t = 0; t < midi.getNumTracks(); ++t)
+                for (const auto* e : *midi.getTrack (t))
+                    if (e->message.isTrackNameEvent())
+                        CHECK (Stamp::in (e->message.getTextFromTextMetaEvent()).isEmpty());
+        }
+        clip.deleteFile();
+        const auto section = p.writeSongSectionClip (1, P::ClipPart::all, when);
+        CHECK (section.existsAsFile() && section.getFileName().endsWith (" " + date + ".mid"));
+        section.deleteFile();
+
+        // One file per section: all with the date of that export, and nothing written elsewhere.
+        const int clipsBefore = P::clipFolder().getNumberOfChildFiles (juce::File::findFiles);
+        const auto sections = folder.getChildFile ("sections");
+        const int written = p.saveSongSections (sections, P::ClipPart::all);
+        juce::StringArray dates;
+        const auto sectionFiles = sections.findChildFiles (juce::File::findFiles, false, "*.mid");
+        for (const auto& f : sectionFiles)
+            dates.addIfNotAlreadyThere (Stamp::in (f.getFileName()));
+        CHECK (written >= 5 && sectionFiles.size() == written);
+        CHECK (dates.size() == 1 && dates[0].isNotEmpty());
+        CHECK (P::clipFolder().getNumberOfChildFiles (juce::File::findFiles) == clipsBefore);
+
+        // Audio: the names proposed, and stems with the date of their folder.
+        CHECK (Stamp::in (p.audioFileName (P::AudioExport::clip, 1)).isNotEmpty() && p.audioFileName (P::AudioExport::clip, 1).endsWith (".wav"));
+        CHECK (Stamp::in (p.audioFileName (P::AudioExport::stems, 1)).isNotEmpty());
+        const auto stems = p.writeAudio (P::AudioExport::stems, 1, Stamp::addToFolder (folder.getChildFile ("stems"), when));
+        CHECK (! stems.isEmpty());
+        for (const auto& f : stems)
+            CHECK (f.getFileName().endsWith (" " + date + ".wav") && f.getParentDirectory().getFileName() == "stems " + date);
+
+        // Presets and grooves: a new file each time, and the same one when its dated name is saved again.
+        auto named = [] (const juce::Array<juce::File>& files, const juce::String& name)
+        {
+            juce::Array<juce::File> found;
+            for (const auto& f : files)
+                if (f.getFileName().startsWith (name + " ") && Stamp::in (f.getFileName()).isNotEmpty())
+                    found.add (f);
+            return found;
+        };
+        const juce::String name = "zz date test";
+        CHECK (p.savePreset (name) && p.saveGroove (name));
+        const auto presets = named (P::presetFiles(), name), grooves = named (P::grooveFiles(), name);
+        CHECK (presets.size() == 1 && grooves.size() == 1);
+        for (const auto& f : presets)
+        {
+            CHECK (p.savePreset (f.getFileNameWithoutExtension()));
+            CHECK (named (P::presetFiles(), name).size() == 1 && p.loadPreset (f));
+        }
+        for (const auto& f : grooves)
+        {
+            CHECK (p.saveGroove (f.getFileNameWithoutExtension()));
+            CHECK (named (P::grooveFiles(), name).size() == 1 && p.loadGroove (f));
+        }
+        CHECK (! p.savePreset ("  ") && ! p.saveGroove ("  "));   // no name: no file with only a date
+        for (const auto& list : { named (P::presetFiles(), name), named (P::grooveFiles(), name) })
+            for (const auto& f : list)
+                f.deleteFile();
+        folder.deleteRecursively();
+    }
+
     void testMidiExport()
     {
         FaseGrooveDrumsProcessor p;
@@ -538,8 +629,9 @@ namespace
 
         // Presets and saved grooves.
         p.setParameterFromUI (ParamIDs::swing, 0.33f);
-        const auto presetFile = FaseGrooveDrumsProcessor::presetFolder().getChildFile ("fgd test preset.fgdpreset");
-        CHECK (p.savePreset ("fgd test preset"));
+        const juce::String presetName = "fgd test preset 2026-12-23_18-05-42", grooveSaved = "fgd test groove 2026-12-23_18-05-42";
+        const auto presetFile = FaseGrooveDrumsProcessor::presetFolder().getChildFile (presetName + ".fgdpreset");
+        CHECK (p.savePreset (presetName));
         p.setParameterFromUI (ParamIDs::swing, 0.0f);
         CHECK (p.loadPreset (presetFile));
         CHECK (std::abs (value (p, ParamIDs::swing) - 0.33f) < 1.0e-3f);
@@ -547,8 +639,8 @@ namespace
 
         p.editStep (2, 7, 'f');
         const auto shown = p.displayedPattern();
-        const auto grooveFile = FaseGrooveDrumsProcessor::grooveFolder().getChildFile ("fgd test groove.fgdgroove");
-        CHECK (p.saveGroove ("fgd test groove"));
+        const auto grooveFile = FaseGrooveDrumsProcessor::grooveFolder().getChildFile (grooveSaved + ".fgdgroove");
+        CHECK (p.saveGroove (grooveSaved));
         p.clearGrid();
         CHECK (p.loadGroove (grooveFile));
         CHECK (p.displayedPattern().lanes == shown.lanes);
@@ -1258,6 +1350,7 @@ int main (int argc, char** argv)
     testGridEditing();
     testStyles();
     testMidiExport();
+    testFileDates();
     testGrooveCompatibility();
     testChannelChangeWhilePlaying();
     testOverviewShowsWhatPlays();

@@ -2,7 +2,7 @@
 
 *🇮🇹 [Guida in italiano](GUIDA.md)*
 
-This guide covers [v0.31.0](https://github.com/wsx79/fasegroovedrums/releases/tag/v0.31.0). The existing controls and their positions are retained; shared buttons, menus and colours have a common style.
+This guide covers [v0.32.0](https://github.com/wsx79/fasegroovedrums/releases/tag/v0.32.0). The existing controls and their positions are retained; shared buttons, menus and colours have a common style.
 
 **Arranger presets:** the style menu now includes thirteen `Arranger: …` entries coordinated with Fase Groove Arranger 0.4.7. Choose the same genre in Piano, Drums and Guitar and use LINK for key, tempo and transport. Jackin follows the requested funky/disco direction, with chopped hooks, articulated bass and percussive guitar. Earlier presets remain available and saved projects retain their settings; DAW levels and effects still contribute to the final mix.
 
@@ -86,6 +86,9 @@ project. **CLEAR** empties the grid. The light next to each name flashes when th
 - **DRAG MIDI TO YOUR DAW:** drag the tile onto a track. The clips are also kept in
   `Documents/Fase Groove Drums/MIDI clips/`.
 - **SAVE .MID:** save the clip where you want.
+- **Date and time:** every file you save or export has them in its name, for example
+  `Drums Groove 124bpm 8 bars 2026-12-23_18-05-42.mid`. If you leave them out in the save window, the
+  plug-in adds them. The files of one export share the same date.
 
 ## 8. Shortcuts
 
